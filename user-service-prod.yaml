@@ -47,11 +47,14 @@ app:
   # users.email, name, phone, address Envelope Encryption KEK. 기본값 없이 환경 변수만 사용한다.
   crypto:
     key: ${USER_CRYPTO_KEY}
-  frontend:
-    url: ${FRONTEND_URL}
+  # 브라우저가 tenant-web 으로 돌아오는 기준 주소. 소셜 로그인 복귀와 메일 속 화면 링크가 이 주소로 시작한다.
+  tenant-web:
+    base-url: ${TENANT_WEB_BASE_URL}
   cookie:
     secure: true
     same-site: Strict
+    # 운영 쿠키는 응답 호스트에만 둔다. 로컬 기본값 lvh.me 를 비운다.
+    domain: ""
     session-cookie-name: session
     oauth-transaction-name: oauth_tx
     oauth-transaction-max-age: 10m
