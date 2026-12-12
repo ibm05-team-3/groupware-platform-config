@@ -1,4 +1,5 @@
 # user-service 운영 환경
+# 공개키는 JWT_SECRET, 개인키는 JWT_PRIVATE. 게이트웨이와 다른 서비스의 JWT_PUBLIC_KEY 와 같은 공개키다.
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -14,9 +15,9 @@ spring:
 
   data:
     redis:
-      host: ${REDIS_HOST}
+      host: ${REDIS_HOST:redis}
       port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD}
+      password: ${REDIS_PASSWORD:}
 
   security:
     oauth2:
@@ -26,14 +27,14 @@ spring:
             client-name: naver
             redirect-uri: ${NAVER_REDIRECT_URI}
             authorization-grant-type: authorization_code
-            scope: name,email,mobile
+            scope: id
             client-id: ${NAVER_CLIENT_ID}
             client-secret: ${NAVER_CLIENT_SECRET}
           google:
             client-name: google
             redirect-uri: ${GOOGLE_REDIRECT_URI}
             authorization-grant-type: authorization_code
-            scope: openid,profile,email
+            scope: openid
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
         provider:
@@ -44,20 +45,24 @@ spring:
             user-name-attribute: response
 
 app:
-  # users.email, name, phone, address Envelope Encryption KEK. 기본값 없이 환경 변수만 사용한다.
-  crypto:
-    key: ${USER_CRYPTO_KEY}
-  frontend:
-    url: ${FRONTEND_URL}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_USERNAME:}
+    from-name: Groupware
+  # 브라우저가 tenant-web 으로 돌아오는 기준 주소. 소셜 로그인 복귀와 메일 속 화면 링크가 이 주소로 시작한다.
+  tenant-web:
+    base-url: ${TENANT_WEB_BASE_URL}
   cookie:
     secure: true
     same-site: Strict
+    # 세션 쿠키는 API 호스트(api.<도메인>)에만 둔다. 로컬 기본값 lvh.me 를 비운다.
+    domain: ""
     session-cookie-name: session
     oauth-transaction-name: oauth_tx
     oauth-transaction-max-age: 10m
 
 auth:
-  access-token-public: ${JWT_PUBLIC_KEY}
-  access-token-private: ${JWT_PRIVATE_KEY}
+  access-token-public: ${JWT_SECRET}
+  access-token-private: ${JWT_PRIVATE}
   access-token-expiration: 900000ms
   refresh-token-expiration: 604800000ms

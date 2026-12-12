@@ -1,5 +1,8 @@
-# 공통 운영 환경 설정
+# 공통 운영 환경. prod 프로파일 서비스가 같이 읽는다.
+# 비밀번호는 넣지 않는다. 클러스터의 ConfigMap, Secret 이 ${...} 를 채운다.
 eureka:
+  instance:
+    prefer-ip-address: true
   client:
     serviceUrl:
       defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka/}
@@ -8,10 +11,12 @@ eureka:
 
 spring:
   rabbitmq:
-    host: ${RABBITMQ_HOST}
+    host: ${RABBITMQ_HOST:rabbitmq}
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
   cloud:
     bus:
       enabled: true

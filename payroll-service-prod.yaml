@@ -1,0 +1,14 @@
+# payroll-service 운영. 접속 계정은 클러스터 Postgres 계정이다.
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/payroll_service
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+auth:
+  access-token-public: ${JWT_PUBLIC_KEY}

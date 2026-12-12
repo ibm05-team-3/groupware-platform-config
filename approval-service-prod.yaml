@@ -1,0 +1,20 @@
+# approval-service 운영. 메신저 WebSocket Origin 은 회원 화면과 고객사 서브도메인만 연다.
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/approval_service
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+app:
+  messenger:
+    allowed-origins:
+      - https://user.darkhanmarie.site
+      - https://*.user.darkhanmarie.site
+
+auth:
+  access-token-public: ${JWT_PUBLIC_KEY}
