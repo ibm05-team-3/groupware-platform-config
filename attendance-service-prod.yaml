@@ -1,0 +1,13 @@
+# attendance-service 운영. 테이블은 배포 스키마 Job 이 만들고, 여기서는 검증만 한다.
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/attendance_service
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+auth:
+  access-token-public: ${JWT_PUBLIC_KEY}
